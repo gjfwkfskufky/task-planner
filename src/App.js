@@ -1,23 +1,45 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import TaskList from "./Tasklist";
 
 function App() {
+
+  // 1️⃣ STATES (Put INSIDE App function, at the top)
+  const [taskName, setTaskName] = useState("");
+  const [tasks, setTasks] = useState([]);
+  const [message, setMessage] = useState("Add a task to get started!");
+
+  // 2️⃣ FUNCTION (Put INSIDE App function, below states)
+  const handleAddTask = (e) => {
+    e.preventDefault();
+
+    if (taskName.trim() === "") return;
+
+    setTasks([...tasks, taskName]);
+    setMessage(`Task added: ${taskName}!`);
+    setTaskName("");
+  };
+
+  // 3️⃣ RETURN (UI goes here)
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <h1>Task Planner</h1>
+
+      <form onSubmit={handleAddTask}>
+        <input
+          type="text"
+          value={taskName}
+          onChange={(e) => setTaskName(e.target.value)}
+          placeholder="Enter task name"
+        />
+
+        <button type="submit" className="btn btn-primary">
+          Add Task
+        </button>
+      </form>
+
+      {/* 4️⃣ Child Component */}
+      <TaskList tasks={tasks} message={message} />
+
     </div>
   );
 }
